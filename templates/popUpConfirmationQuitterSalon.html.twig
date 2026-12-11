@@ -1,0 +1,15 @@
+{# =====================================================================
+   Bouton "Quitter le salon" avec confirmation (inclus dans salon.html.twig).
+   Changements : action vers le contrôleur, jeton CSRF, plus de couleur_salon
+   (le contrôleur relit la couleur en base, on ne fait pas confiance au formulaire).
+   ===================================================================== #}
+{# onsubmit + confirm() : boîte "OK / Annuler" du navigateur avant l'envoi #}
+<form action="index.php?controleur=salon&methode=quitter" method="POST"
+      onsubmit="return confirm('Êtes-vous sûr de vouloir quitter ce salon ?');">
+    {# Jeton anti-CSRF du salon #}
+    <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+    {# Id du salon à quitter (salon = objet Salon -> getId()) #}
+    <input type="hidden" name="id_salon" value="{{ salon.id }}">
+
+    <button type="submit" class="btn_rouge_confirmation">Quitter le salon</button>
+</form>

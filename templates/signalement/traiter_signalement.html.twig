@@ -1,0 +1,42 @@
+{# Traitement d'un signalement (ControllerSignalement::traiter) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Traitement du signalement{% endblock %}
+
+{# Correction : block contenu -> content #}
+{% block content %}
+    <h1>Signalement</h1>
+
+    {% if erreur is defined and erreur %}
+        <p>{{ erreur }}</p>
+        <p><a href="index.php?controleur=signalement&methode=lister">Retour à la liste</a></p>
+    {% else %}
+        <table>
+            <tr>
+                <th>Message signalé</th>
+                <td>{{ signalement.contenu }}</td>
+            </tr>
+            <tr>
+                <th>Résumé de la conversation</th>
+                <td>
+                    {# Les 5 derniers messages jusqu'au message signalé #}
+                    <ul>
+                        {% for message in conversation %}
+                            <li>{{ message.pseudo }} : {{ message.contenu }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+        </table>
+
+        {# POST + CSRF : supprime le message et ses signalements #}
+        <form method="POST" action="index.php?controleur=signalement&methode=traiter&id={{ signalement.id_signalement }}"
+              onsubmit="return confirm('Supprimer définitivement ce message ?');">
+            <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+            <p>
+                <a href="index.php?controleur=signalement&methode=afficher&id={{ signalement.id_signalement }}">Annuler</a>
+                <input type="submit" value="Bannir le message">
+            </p>
+        </form>
+    {% endif %}
+{% endblock %}

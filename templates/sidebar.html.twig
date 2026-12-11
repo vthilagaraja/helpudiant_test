@@ -1,0 +1,27 @@
+{# =====================================================================
+   NOUVEAU : barre latérale avec les salons de l'utilisateur.
+   Incluse dans accueil.html.twig et salon.html.twig avec {% include 'sidebar.html.twig' %}.
+   Attend une variable "salons" = tableau d'objets Salon (fourni par le contrôleur).
+   ===================================================================== #}
+<div id="sidebar" class="salonVignette">
+    <ul>
+        <li><a href="index.php?controleur=magasin&methode=lister">Magasin</a></li>
+
+        {# salon.id, salon.nom, salon.couleur -> Twig appelle getId(), getNom(), getCouleur() #}
+        {% for s in salons %}
+            <li class="salon-{{ s.couleur|lower }}">
+                {# Une seule méthode "afficher" pour les 3 couleurs #}
+                <a href="index.php?controleur=salon&methode=afficher&id_salon={{ s.id }}">{{ s.nom }}</a>
+            </li>
+        {% else %}
+            {# Bloc "else" d'un for = la liste est vide #}
+            <li>Aucun salon disponible</li>
+        {% endfor %}
+    </ul>
+
+    {# Liens de création (la couleur est passée dans l'URL) #}
+    <p>
+        <a href="index.php?controleur=salon&methode=creer&couleur=rouge">+ Salon rouge</a><br>
+        <a href="index.php?controleur=salon&methode=creer&couleur=jaune">+ Salon jaune</a>
+    </p>
+</div>

@@ -1,0 +1,32 @@
+{# Justifier un signalement (ControllerSignalement::signaler) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Signaler un message{% endblock %}
+
+{# Correction : c'était {% block contenu %} alors que base_template définit "content" -> rien ne s'affichait #}
+{% block content %}
+    <h1>Justifiez votre signalement</h1>
+
+    {% if not message %}
+        <p>{{ erreur }}</p>
+        <p><a href="index.php?controleur=salon&methode=accueil">Retour à l'accueil</a></p>
+    {% else %}
+        {# message = objet Message -> getContenu(), getId() #}
+        <p><strong>Message signalé :</strong> {{ message.contenu }}</p>
+
+        {% if erreur %}
+            <p style="color: red;">{{ erreur }}</p>
+        {% endif %}
+
+        <form method="POST" action="index.php?controleur=signalement&methode=signaler&id_message={{ message.id }}">
+            <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+            <p>
+                <textarea name="contenu_du_signalement" rows="6" cols="60" maxlength="255" required>{{ contenu }}</textarea>
+            </p>
+            <p>
+                <a href="index.php?controleur=salon&methode=afficher&id_salon={{ message.salon }}">Annuler</a>
+                <input type="submit" value="Confirmer">
+            </p>
+        </form>
+    {% endif %}
+{% endblock %}

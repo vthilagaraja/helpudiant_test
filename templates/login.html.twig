@@ -1,0 +1,33 @@
+{# Page de connexion (ControllerUtilisateur::login) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Connexion{% endblock %}
+
+{% block content %}
+<h1>Connexion</h1>
+
+{# Message flash (ex : après inscription) #}
+{% if messageSucces %}
+    <p style="color:green;text-align:center;">{{ messageSucces }}</p>
+{% endif %}
+
+{# Liste des erreurs #}
+{% if erreurs %}
+    <ul style="color:red;">
+        {% for erreur in erreurs %}
+            <li>{{ erreur }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{# Avant : action="login.php" #}
+<form method="POST" action="index.php?controleur=utilisateur&methode=login">
+    <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+    <p>Pseudo : <input type="text" name="identifiant" value="{{ identifiant }}" required autocomplete="username"></p>
+    <p>Mot de passe : <input type="password" name="password" required autocomplete="current-password"></p>
+    <input type="submit" value="Se connecter">
+</form>
+
+<p><a href="index.php?controleur=utilisateur&methode=recuperation">Pseudo ou mot de passe oublié ?</a></p>
+<p>Pas encore de compte ? <a href="index.php?controleur=utilisateur&methode=inscription">Créer un compte</a></p>
+{% endblock %}

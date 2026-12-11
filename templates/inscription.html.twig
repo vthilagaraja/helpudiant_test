@@ -1,0 +1,85 @@
+{# Page d'inscription (ControllerUtilisateur::inscription) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Inscription{% endblock %}
+
+{% block content %}
+<h1>Créer un compte</h1>
+
+{% if erreurs %}
+    <ul style="color: red;">
+        {% for erreur in erreurs %}
+            <li>{{ erreur }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{# Avant : action="inscription.php" #}
+<form method="POST" action="index.php?controleur=utilisateur&methode=inscription">
+    <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+
+    <p>
+        <label for="mail">E-mail universitaire :</label>
+        <input type="email" id="mail" name="mail" value="{{ donneesFormulaire.mail }}" required autocomplete="email">
+    </p>
+
+    <p>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" value="{{ donneesFormulaire.nom }}" maxlength="100" required autocomplete="family-name">
+    </p>
+
+    <p>
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" value="{{ donneesFormulaire.prenom }}" maxlength="100" required autocomplete="given-name">
+    </p>
+
+    <p>
+        <label for="pseudo">Pseudo :</label>
+        <input type="text" id="pseudo" name="pseudo" value="{{ donneesFormulaire.pseudo }}" maxlength="20" required autocomplete="username"><br>
+        <small>Ne mets pas ton vrai nom : le pseudo garantit ton anonymat.</small>
+    </p>
+
+    <p>
+        <label for="role">Fonction :</label>
+        <select id="role" name="role" required>
+            <option value="">-- Sélectionnez votre fonction --</option>
+            <option value="etudiant"{% if donneesFormulaire.role == 'etudiant' %} selected{% endif %}>Étudiant(e)</option>
+            <option value="personnel_administratif"{% if donneesFormulaire.role == 'personnel_administratif' %} selected{% endif %}>Personnel administratif</option>
+        </select>
+    </p>
+
+    <p>
+        <label for="password">Mot de passe :</label>
+        {# Correction : minlength=10 alors que la règle côté PHP est 14 à 20 #}
+        <input type="password" id="password" name="password" minlength="14" maxlength="20" required autocomplete="new-password"><br>
+        <small>Entre 14 et 20 caractères, avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial (sans espace).</small>
+    </p>
+
+    <p>
+        <label for="password2">Confirmer le mot de passe :</label>
+        <input type="password" id="password2" name="password2" minlength="14" maxlength="20" required autocomplete="new-password">
+    </p>
+
+    <p>
+        <label for="newsletter">
+            <input type="checkbox" id="newsletter" name="newsletter" value="1"{% if inscriptionNewsletter %} checked{% endif %}>
+            Je souhaite recevoir la newsletter (facultatif)
+        </label><br>
+        <small>
+            Votre nom, votre e-mail et la date d'inscription seront conservés pour l'envoi.
+            Vous pouvez vous désinscrire à tout moment via le lien de désabonnement présent dans chaque e-mail ou depuis la page "Gérer mon abonnement Newsletter".
+        </small>
+    </p>
+
+    <p>
+        <small>
+            En créant un compte, vous reconnaissez avoir pris connaissance de la
+            <a href="index.php?controleur=newsletter&methode=politique" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.
+        </small>
+    </p>
+
+    <input type="submit" value="Créer mon compte">
+</form>
+
+<p>Déjà un compte ? <a href="index.php?controleur=utilisateur&methode=login">Se connecter</a></p>
+{% endblock %}

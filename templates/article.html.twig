@@ -1,0 +1,13 @@
+{# Fiche d'un cosmétique (ControllerMagasin::afficher) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - {{ article.nom }}{% endblock %}
+
+{% block content %}
+    <main>
+        {# article = objet Cosmetique -> getNom(), getPrix() #}
+        <h1>{{ article.nom }}</h1>
+        <p>Prix : {{ article.prix }} €</p>
+        <p><a href="index.php?controleur=magasin&methode=lister">Retour au magasin</a></p>
+    </main>
+{% endblock %}

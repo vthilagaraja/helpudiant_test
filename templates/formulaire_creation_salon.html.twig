@@ -1,0 +1,30 @@
+{# Formulaire de création d'un salon rouge OU jaune (ControllerSalon::creer) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Création d'un salon {{ couleur }}{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Création d'un salon {{ couleur }}</h1>
+
+        {# Message d'erreur renvoyé par le contrôleur #}
+        {% if erreur %}
+            <p style="color: red;">{{ erreur }}</p>
+        {% endif %}
+
+        {# Avant : action="contrlCreerSalonRouge.php" #}
+        <form action="index.php?controleur=salon&methode=creer" method="POST">
+            <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+            {# La couleur choisie (rouge ou jaune) est renvoyée avec le formulaire #}
+            <input type="hidden" name="couleur" value="{{ couleur }}">
+
+            <label for="question">
+                <h2>Quelle est votre question pour ce salon ?</h2>
+            </label>
+            {# value = on réaffiche la question en cas d'erreur #}
+            <input type="text" id="question" name="question" value="{{ question }}" maxlength="255" required>
+
+            <button type="submit">Créer</button>
+        </form>
+    </main>
+{% endblock %}

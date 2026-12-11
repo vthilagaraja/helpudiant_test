@@ -1,0 +1,65 @@
+{# =====================================================================
+   NOUVEAU : un seul template pour les salons vert, jaune et rouge
+   (ControllerSalon::afficher). Remplace le HTML fait avec des "echo" dans
+   salonVert.php / salonRouge.php / salonJaune.php.
+   Variables reçues : salon, couleur, messages, salons, id_user, jetonCsrf
+   ===================================================================== #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - {{ salon.nom }}{% endblock %}
+
+{% block content %}
+    <main>
+        {# Barre latérale avec tous les salons de l'utilisateur #}
+        {% include 'sidebar.html.twig' %}
+
+        {# La classe CSS dépend de la couleur : salon-vert / salon-jaune / salon-rouge #}
+        <section id="salonOuvert" class="salon salon-{{ couleur }}">
+            <h1>{{ salon.nom }} <small>(salon {{ couleur }})</small></h1>
+
+            {# ---------- Messages ---------- #}
+            {% for msg in messages %}
+                {# Mes messages en bleu, ceux des autres en vert (comme avant) #}
+                <p style="color: {{ msg.utilisateur == id_user ? 'blue' : 'green' }};">
+                    {# date(..., false) : pas de conversion de fuseau (la date est déjà en heure française) #}
+                    <small>[{{ msg.date_publication|date('H:i', false) }}]</small>
+                    {# Twig échappe automatiquement le HTML : plus besoin de htmlspecialchars #}
+                    <strong>{{ msg.pseudo }} :</strong>
+                    {{ msg.contenu }}
+
+                    {# On peut signaler les messages des autres #}
+                    {% if msg.utilisateur != id_user %}
+                        <a href="index.php?controleur=signalement&methode=signaler&id_message={{ msg.id_message }}">Signaler</a>
+                    {% endif %}
+                </p>
+            {% else %}
+                <p>Aucun message dans ce salon pour le moment.</p>
+            {% endfor %}
+
+            {# ---------- Envoyer un message ---------- #}
+            <form method="POST" action="index.php?controleur=message&methode=envoyer">
+                {# Jeton anti-CSRF #}
+                <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+                {# Le salon voyage dans le formulaire (avant : dans $_SESSION['id_salon']) #}
+                <input type="hidden" name="id_salon" value="{{ salon.id }}">
+                <input type="text" name="contenuMessage" placeholder="Type..." maxlength="1000" required>
+                <button type="submit">Envoyer</button>
+            </form>
+
+            {# ---------- Actions selon la couleur ---------- #}
+            {% if couleur != 'vert' %}
+                {# On ne peut pas quitter le salon vert #}
+                {% include 'popUpConfirmationQuitterSalon.html.twig' %}
+            {% endif %}
+
+            {% if couleur == 'rouge' %}
+                {# Bouton "Satisfait" : uniquement dans un salon rouge (question) #}
+                <form method="POST" action="index.php?controleur=salon&methode=satisfait">
+                    <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+                    <input type="hidden" name="id_salon" value="{{ salon.id }}">
+                    <button type="submit">Satisfait de la réponse</button>
+                </form>
+            {% endif %}
+        </section>
+    </main>
+{% endblock %}

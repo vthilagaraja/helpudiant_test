@@ -1,0 +1,31 @@
+{# Nouveau mot de passe via le lien reçu par mail (ControllerUtilisateur::reinitialiser) #}
+{% extends 'base_template.html.twig' %}
+
+{# Correction : </title> en trop supprimé #}
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Réinitialiser le mot de passe{% endblock %}
+
+{% block content %}
+<h1>Nouveau mot de passe</h1>
+
+{% if erreur %}
+    <p style="color: red; text-align: center;"><strong>{{ erreur }}</strong></p>
+{% endif %}
+
+{% if lienValide %}
+    {# Avant : action="reinitialiser_mdp.php" #}
+    <form method="POST" action="index.php?controleur=utilisateur&methode=reinitialiser" style="text-align: center;">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        {# On renvoie les 3 paramètres du lien pour revérifier la signature au POST #}
+        <input type="hidden" name="id" value="{{ id }}">
+        <input type="hidden" name="exp" value="{{ exp }}">
+        <input type="hidden" name="sig" value="{{ sig }}">
+
+        {# Mêmes règles qu'à l'inscription (avant : 10 caractères) #}
+        <p>Nouveau mot de passe (14 à 20 caractères) : <input type="password" name="password" minlength="14" maxlength="20" required autocomplete="new-password"></p>
+        <p>Confirmer le mot de passe : <input type="password" name="password2" minlength="14" maxlength="20" required autocomplete="new-password"></p>
+        <input type="submit" value="Enregistrer le nouveau mot de passe">
+    </form>
+{% else %}
+    <p style="text-align: center;"><a href="index.php?controleur=utilisateur&methode=recuperation">Faire une nouvelle demande</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,66 @@
+{# Gestion de la newsletter (ControllerNewsletter::gerer) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Newsletter{% endblock %}
+
+{% block content %}
+    <h1>Gestion de la Newsletter</h1>
+
+    {% if messageSucces %}
+        <p style="color: green;"><strong>{{ messageSucces }}</strong></p>
+    {% endif %}
+
+    {% if erreurs %}
+        <ul style="color: red;">
+            {% for erreur in erreurs %}
+                <li><strong>{{ erreur }}</strong></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if estInscrit %}
+        <div>
+            <h2>Abonnement actif</h2>
+            <p>
+                Bonjour <strong>{{ session.prenom }} {{ session.nom }}</strong>,<br>
+                Vous êtes inscrit(e) à la newsletter avec l'adresse mail : <strong>{{ adresseMailUtilisateur }}</strong>
+                {% if dateInscription %}
+                    (consentement enregistré le {{ dateInscription|date('d/m/Y à H:i', false) }}).
+                {% endif %}
+            </p>
+
+            {# Avant : action="newsletter.php" #}
+            <form method="post" action="index.php?controleur=newsletter&methode=gerer">
+                <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+                <button type="submit" name="action" value="desinscrire">Me désinscrire</button>
+            </form>
+        </div>
+    {% else %}
+        <div>
+            <h2>Rejoignez notre Newsletter</h2>
+            <p>Inscrivez-vous avec votre adresse <strong>{{ adresseMailUtilisateur }}</strong> pour recevoir les dernières informations de l'université.</p>
+
+            <form method="post" action="index.php?controleur=newsletter&methode=gerer">
+                <input type="hidden" name="csrf" value="{{ jetonCsrf }}">
+
+                <div>
+                    <label>
+                        <input type="checkbox" name="consentement" value="1" required>
+                        <strong>J'accepte de recevoir la newsletter et je consens au traitement de mes données personnelles dans ce cadre.</strong>
+                    </label>
+
+                    <p><small><em>
+                        Les informations recueillies (nom, prénom, adresse e-mail et date d'inscription) sont utilisées exclusivement pour vous envoyer notre newsletter.
+                        Vous conservez le droit d'accéder à vos données, de les rectifier ou de les supprimer.
+                        Vous pourrez vous désinscrire à tout moment depuis cette page.
+                        Pour en savoir plus sur la gestion de vos données et vos droits, veuillez consulter notre
+                        <a href="index.php?controleur=newsletter&methode=politique" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.
+                    </em></small></p>
+                </div>
+                <br>
+
+                <button type="submit">S'inscrire à la newsletter</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}

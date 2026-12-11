@@ -1,0 +1,35 @@
+{# Page profil (ControllerUtilisateur::profil) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Profil{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Profil utilisateur HELPudiant</h1>
+
+        <section>
+            <h2>Mes informations</h2>
+            {# "profil" = tableau envoyé par le contrôleur #}
+            <table>
+                <tr><th>Pseudo</th><td>{{ profil.pseudo }}</td></tr>
+                <tr><th>Prénom</th><td>{{ profil.prenom }}</td></tr>
+                <tr><th>Nom</th><td>{{ profil.nom }}</td></tr>
+                <tr><th>E-mail</th><td>{{ profil.email }}</td></tr>
+                <tr><th>Fonction</th><td>{{ profil.role }}</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>Mes préférences</h2>
+            <p><a href="index.php?controleur=newsletter&methode=gerer">Gérer mon abonnement à la newsletter</a></p>
+        </section>
+
+        <section>
+            <h2>Session</h2>
+            <form method="POST" action="index.php?controleur=utilisateur&methode=logout">
+                <input type="hidden" name="csrf" value="{{ csrf_logout }}">
+                <button type="submit" class="btn-logout">Se déconnecter</button>
+            </form>
+        </section>
+    </main>
+{% endblock %}

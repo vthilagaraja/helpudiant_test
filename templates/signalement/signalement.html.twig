@@ -1,0 +1,30 @@
+{# Détail d'un signalement (ControllerSignalement::afficher) #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Signalement{% endblock %}
+
+{# Correction : block contenu -> content #}
+{% block content %}
+    <h1>Signalement</h1>
+
+    {% if erreur %}
+        <p>{{ erreur }}</p>
+        <p><a href="index.php?controleur=signalement&methode=lister">Retour à la liste</a></p>
+    {% else %}
+        <table>
+            <tr>
+                <th>Message signalé</th>
+                <td>{{ signalement.contenu }}</td>
+            </tr>
+            <tr>
+                <th>Description du signalement</th>
+                <td>{{ signalement.contenu_du_signalement }}</td>
+            </tr>
+        </table>
+
+        <p>
+            <a href="index.php?controleur=signalement&methode=lister">Annuler</a>
+            <a href="index.php?controleur=signalement&methode=traiter&id={{ signalement.id_signalement }}">Traiter</a>
+        </p>
+    {% endif %}
+{% endblock %}

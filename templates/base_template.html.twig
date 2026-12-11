@@ -1,0 +1,59 @@
+{# =====================================================================
+   Gabarit commun à toutes les pages. Les autres templates font
+   {% extends 'base_template.html.twig' %} et remplissent les blocs.
+   Changement : tous les liens passent par index.php?controleur=...&methode=...
+   ===================================================================== #}
+<!DOCTYPE html>
+<html lang="{{ constant('WEBSITE_LANGUAGE') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="CSS/styles.css">
+    {# Description de la page : celle donnée par le contrôleur, sinon celle par défaut #}
+    <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ constant('WEBSITE_DESCRIPTION') }}{% endif %}">
+    {# Bloc pour ajouter du CSS propre à une page #}
+    {% block css %}{% endblock %}
+    {# Titre de l'onglet : chaque page remplace ce bloc #}
+    <title>{% block title %}{{ constant('WEBSITE_TITLE') }}{% endblock %}</title>
+</head>
+<body>
+    <header>
+        {# Le logo ramène à la page par défaut (accueil ou connexion) #}
+        <a href="index.php"><img src="../images/logoPetit.png" width="100" height="100" alt="Logo HELPudiant"></a>
+
+        {# app_connecte = variable globale définie dans include.php #}
+        {% if app_connecte %}
+            <div class="user-menu">
+                <span>Connecté en tant que
+                    <a href="index.php?controleur=utilisateur&methode=profil"><strong>{{ session.pseudo }}</strong></a>
+                </span>
+                {# Solde mis à jour en session après "Satisfait de la réponse" #}
+                <span>Solde : {{ session.solde_pieces }}</span>
+                {# Déconnexion en POST + jeton CSRF (un lien GET pourrait être déclenché par un autre site) #}
+                <form method="POST" action="index.php?controleur=utilisateur&methode=logout" style="display:inline;">
+                    <input type="hidden" name="csrf" value="{{ csrf_logout }}">
+                    <button type="submit" class="btn-logout">Se déconnecter</button>
+                </form>
+            </div>
+        {% endif %}
+    </header>
+
+    {# Contenu propre à chaque page #}
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        <p>Ce site est un site universitaire créé par le groupe D_04</p>
+        <nav>
+            {% if app_connecte %}
+                <a href="index.php?controleur=salon&methode=accueil">Retour à l'accueil</a> |
+            {% endif %}
+            <a href="index.php?controleur=newsletter&methode=politique" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a> |
+            <a href="index.php?controleur=newsletter&methode=gerer" target="_blank" rel="noopener noreferrer">Gérer mon abonnement Newsletter</a>
+        </nav>
+    </footer>
+
+    {# Bloc pour ajouter du JavaScript propre à une page #}
+    {% block script %}{% endblock %}
+</body>
+</html>

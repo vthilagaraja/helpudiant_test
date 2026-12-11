@@ -1,0 +1,71 @@
+{# Politique de confidentialité (ControllerNewsletter::politique).
+   Seuls changements : </title> en trop supprimé + lien newsletter vers le contrôleur (section 7).
+   Le reste est du texte, inchangé. #}
+{% extends 'base_template.html.twig' %}
+
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Politique de confidentialité{% endblock %}
+
+{% block content %}
+<section class="rgpd">
+    <h1>Politique de confidentialité et conditions d'utilisation</h1>
+    {# "version" = Newsletter::VERSION_POLITIQUE, envoyée par le contrôleur #}
+    <p><em>Dernière mise à jour : {{ version|date('d/m/Y') }}</em></p>
+
+    <h2>1. Qui est responsable de vos données ?</h2>
+    <p>Le responsable du traitement est <strong>le groupe D_04</strong> (composé de BELHAOUAS Kamyl, BONNECHOSE Jules, MALIAR Tom, SERRES Adrien, SOUHARCE Manon et THILAGARAJAH Varshaa).<br>
+       Contact : <strong>kbelhaouas@iutbayonne.univ-pau.fr, jbonnechose@iutbayonne.univ-pau.fr, tmaliar@iutbayonne.univ-pau.fr, aserres002@iutbayonne.univ-pau.fr, msouharce@iutbayonne.univ-pau.fr, vthilagaraja@iutbayonne.univ-pau.fr</strong>.</p>
+
+    <h2>2. Pourquoi collectons-nous vos données ?</h2>
+    <p>Vos données personnelles sont collectées uniquement pour :</p>
+    <ul>
+        <li>créer et gérer votre compte utilisateur sur la plateforme HELPudiant (authentification, accès aux fonctionnalités, sécurité) ;</li>
+        <li>vous envoyer la newsletter de HELPudiant, uniquement si vous vous y êtes explicitement inscrit(e).</li>
+    </ul>
+    <p>Aucune autre utilisation commerciale ou publicitaire n'est faite de vos données.</p>
+
+    <h2>3. Quelles données collectons-nous ?</h2>
+    <ul>
+        <li><strong>Données liées à votre compte HELPudiant :</strong> votre nom, votre prénom, votre pseudo, votre adresse email universitaire, votre établissement de rattachement, votre mot de passe (stocké exclusivement sous forme chiffrée et hachée), ainsi que les informations liées à votre profil (rôle, avatar, solde de pièces) ;</li>
+        <li><strong>Données liées à la newsletter (uniquement en cas d'inscription) :</strong> votre nom et prénom, votre adresse email universitaire, votre fonction (étudiant(e) ou personnel d'éducation), la date de votre consentement, la version de cette politique acceptée (afin de pouvoir prouver votre accord), ainsi qu'un identifiant technique aléatoire utilisé pour le lien de désinscription.</li>
+    </ul>
+
+    <h2>4. Sur quelle base légale ?</h2>
+    <ul>
+        <li><strong>Pour votre compte utilisateur :</strong> l'exécution des présentes conditions d'utilisation et votre demande d'inscription à la plateforme ;</li>
+        <li><strong>Pour la newsletter :</strong> votre <strong>consentement</strong> libre et éclairé, donné en cochant volontairement la case dédiée dans le formulaire d'inscription ou sur la page Newsletter. Créer un compte ou être connecté(e) ne vaut pas inscription à la newsletter.</li>
+    </ul>
+
+    <h2>5. Combien de temps conservons-nous vos données ?</h2>
+    <ul>
+        <li><strong>Données de compte :</strong> elles sont conservées tant que votre compte HELPudiant reste actif. En cas de suppression de votre compte, l'ensemble de vos données personnelles associées sont <strong>supprimées</strong> ;</li>
+        <li><strong>Données de newsletter :</strong> elles sont conservées jusqu'à votre désinscription. Dès que vous vous désinscrivez (ou si votre compte est supprimé), vos données de newsletter sont immédiatement <strong>supprimées</strong>.</li>
+    </ul>
+
+    <h2>6. Qui a accès à vos données ?</h2>
+    <p>Seuls les membres habilités du groupe D_04 (administrateurs de HELPudiant et personnes chargées de l'envoi de la newsletter) ont accès à vos données.
+       Les données sont stockées sur le serveur de <strong>l’IUT de Bayonne Pays Basque (Université de Pau et des Pays de l’Adour), en France</strong>,
+       qui agit comme sous-traitant technique. Elles ne sont ni vendues, ni louées, ni cédées à des tiers.</p>
+
+    <h2>7. Quels sont vos droits ?</h2>
+    <p>Conformément au RGPD, vous pouvez à tout moment :</p>
+    <ul>
+        <li>accéder à vos données personnelles et en obtenir une copie ;</li>
+        <li>les faire rectifier si elles sont inexactes ou incomplètes ;</li>
+        <li>demander leur effacement (droit à l'oubli) ;</li>
+        <li>vous opposer à leur traitement ou en demander la limitation ;</li>
+        <li><strong>retirer votre consentement</strong> à la newsletter : via le bouton « Me désinscrire » sur la page
+            <a href="index.php?controleur=newsletter&methode=gerer">Newsletter</a> ou via le lien de désinscription présent dans chaque email.</li>
+    </ul>
+    <p>Pour exercer ces droits, écrivez-nous à l'une des adresses email mentionnées au point 1. Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la
+       <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+
+    <h2>8. Cookies</h2>
+    <p>Ce site utilise uniquement un cookie de session technique, strictement nécessaire à la connexion à votre compte et à la sécurité de votre navigation (protection contre les failles CSRF).
+       Il ne sert ni au suivi publicitaire ni à l'analyse d'audience et est donc exempté de consentement préalable conformément aux recommandations de la CNIL.</p>
+
+    <h2>9. Conditions d'utilisation</h2>
+    <p>L'inscription sur HELPudiant et l'abonnement à la newsletter sont réservés aux utilisateurs disposant d'une adresse email universitaire valide.
+       En créant un compte, vous vous engagez à fournir des informations exactes et à respecter les règles de bonne conduite de la plateforme.
+       HELPudiant peut modifier cette politique ; en cas de changement important, vous en serez informé(e) et un nouveau consentement pourra vous être demandé.</p>
+</section>
+{% endblock %}

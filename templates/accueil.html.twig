@@ -1,0 +1,19 @@
+{# Page d'accueil (ControllerSalon::accueil) #}
+{% extends 'base_template.html.twig' %}
+
+{# Correction : il y avait un </title> en trop dans ce bloc #}
+{% block title %}{{ constant('WEBSITE_TITLE') }} - Accueil{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Page d'accueil HELPudiant</h1>
+
+        {# Liste des salons de l'utilisateur (variable "salons" envoyée par le contrôleur) #}
+        {% include 'sidebar.html.twig' %}
+
+        <div id="salonOuvert" class="salon">
+            <p>Choisissez un salon dans la liste.</p>
+        </div>
+    </main>
+    {# Correction : il y avait un </body> en trop ici #}
+{% endblock %}
